@@ -5,7 +5,7 @@ const nav = document.querySelector("#site-nav");
 if (header && toggle && nav) {
   const links = [...nav.querySelectorAll("a")];
   const label = toggle.querySelector(".visually-hidden");
-  const collapseQuery = window.matchMedia("(max-width: 680px)");
+  const collapseQuery = window.matchMedia("(max-width: 980px)");
 
   const pageName = () => {
     const last = location.pathname.split("/").filter(Boolean).pop() || "index.html";
@@ -81,17 +81,16 @@ if (header && toggle && nav) {
   };
 
   const setOpen = (open) => {
-    const collapsed = header.classList.contains("is-collapsed");
-    const next = collapsed && open;
-    nav.classList.toggle("is-open", next);
-    toggle.classList.toggle("is-open", next);
-    toggle.setAttribute("aria-expanded", String(next));
-    if (label) label.textContent = next ? "Close menu" : "Menu";
+    nav.classList.toggle("is-open", open);
+    toggle.classList.toggle("is-open", open);
+    toggle.setAttribute("aria-expanded", String(open));
+    if (label) label.textContent = open ? "Close menu" : "Menu";
   };
 
   const syncCollapsed = () => {
-    header.classList.toggle("is-collapsed", collapseQuery.matches);
-    if (!collapseQuery.matches) setOpen(false);
+    const collapsed = collapseQuery.matches;
+    header.classList.toggle("is-collapsed", collapsed);
+    if (!collapsed) setOpen(false);
   };
 
   const syncStuck = () => {
@@ -123,6 +122,7 @@ if (header && toggle && nav) {
   });
 
   collapseQuery.addEventListener("change", syncCollapsed);
+  window.addEventListener("resize", syncCollapsed);
   window.addEventListener("scroll", () => {
     syncStuck();
     highlight();

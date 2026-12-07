@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flex · Win Website 1</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="index.html">Win Website 1</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="nav-toggle-lines" aria-hidden="true"><span></span><span></span><span></span></span>
+      <span class="visually-hidden">Menu</span>
+    </button>
+    <nav id="site-nav" class="site-nav" aria-label="Primary">
+      <a href="index.html">Fit</a>
+      <a href="brands.html">Brands</a>
+      <a href="kick.html">Kick point</a>
+      <a href="curves.html">Curves</a>
+      <a href="flex.html" aria-current="page">Flex</a>
+    </nav>
+  </header>
+
+  <main class="page">
+    <div class="prose">
+      <p class="kicker">Flex</p>
+      <h1>The number is pounds, not a vibe</h1>
+      <p class="lede">An 85 flex takes about 85 pounds to bend the shaft one inch. Higher means stiffer. The shop rule is to start near half your body weight, then move for strength, position, and how long the stick will be after you cut it.</p>
+    </div>
+
+    <div class="fit-layout">
+      <form id="stick-form" autocomplete="off">
+        <fieldset>
+          <legend>Your numbers</legend>
+          <div class="inline-fields">
+            <label class="stack">Weight
+              <input name="weight" type="number" inputmode="decimal" min="40" max="400" step="1">
+            </label>
+            <label class="stack">Unit
+              <select name="unit">
+                <option value="lb">lb</option>
+                <option value="kg">kg</option>
+              </select>
+            </label>
+            <label class="stack">Cut, inches
+              <input name="cut" type="number" min="0" max="8" step="0.5" value="0">
+            </label>
+          </div>
+          <div class="choice-grid" style="margin-top: 0.8rem">
+            <label class="choice"><input type="radio" name="strength" value="developing"><span><span class="choice-title">Developing</span><span class="choice-desc">A wrist shot barely bends it.</span></span></label>
+            <label class="choice"><input type="radio" name="strength" value="average"><span><span class="choice-title">Average</span><span class="choice-desc">You can load it if you really shoot.</span></span></label>
+            <label class="choice"><input type="radio" name="strength" value="strong"><span><span class="choice-title">Strong</span><span class="choice-desc">It flexes easily and can wobble.</span></span></label>
+            <label class="choice"><input type="radio" name="strength" value="elite"><span><span class="choice-title">Very strong</span><span class="choice-desc">You fold sticks or break them.</span></span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>What else moves the number</legend>
+          <div class="inline-fields">
+            <label class="stack">Position
+              <select name="position">
+                <option value="">Choose</option>
+                <option value="forward">Forward</option>
+                <option value="defense">Defense</option>
+              </select>
+            </label>
+            <label class="stack">Play style
+              <select name="playStyle">
+                <option value="">Choose a position first</option>
+              </select>
+            </label>
+            <label class="stack">Shot
+              <select name="shot">
+                <option value="">Choose</option>
+                <option value="quick">Quick release</option>
+                <option value="mixed">Mixed</option>
+                <option value="loaded">Loaded</option>
+              </select>
+            </label>
+          </div>
+          <p class="hint">Curve and lie live on the <a href="index.html">Fit page</a>. This form saves the same answers, so the other pages stay in sync.</p>
+        </fieldset>
+      </form>
+      <aside class="results-col" id="results"></aside>
+    </div>
+
+    <section class="prose">
+      <h2>Half your weight is the start</h2>
+      <p>A 180 lb player starts near 90. Bauer's buying guide says to begin a little under half your weight, which is why average strength on this page takes off 5. Developing takes off 10, because a chart that you cannot bend is useless. Strong stays on the half-weight number. Very strong goes up 5, because a soft stick wobbles and breaks when you fold it past the one inch it was built for.</p>
+      <p>A scoring forward who shoots quickly usually wants another 5 to 10 under that, so the shaft loads in one motion. A power forward or a defenseman who leans through clears and point shots usually wants about 5 stiffer, so the shaft does not collapse. The chart refuses to stack those forever. It will not go more than 15 points away from half your weight, and it will not invent a flex above 110.</p>
+
+      <h2>Cutting and extensions</h2>
+      <p>Flex is rated at the length the stick was built. Cut it shorter and it plays stiffer. Add a plug and it plays whippier. A usable planning number is about 5 flex points per inch you cut. Low-kick tapers can feel closer to 7–10. Bauer prints a cut guide on a lot of shafts because the real jump depends on the taper. Use the chart to pick two sticks, then cut one and shoot it.</p>
+      <p>In skates, the top of the stick should sit between your chin and your bottom lip. In shoes, about the height of your nose. Longer sticks help reach, poke checks, and defense. Shorter sticks help puck control and quick hands. If you need the stick longer, buy a higher flex or a stick that is already long enough. Do not plug a soft stick and expect the number on the shaft to still be true.</p>
+
+      <h2>Junior, intermediate, senior</h2>
+      <p>Senior sticks are about 60 inches and commonly run from 65 to 110 flex. You will see 77, 87, and 102 where another brand prints 75, 85, and 100. Those are neighbors. Intermediate sticks are shorter, often around 57 inches, commonly 55, 60, and 65. Junior sticks are shorter again, commonly 20 to 50. The number is still pounds to bend that stick one inch. A junior 50 and a senior 50 are not the same object, and senior 50s basically are not sold.</p>
+      <p>Weight is only a hint for which length class you are in. Under about 115 lb, start junior. From there to about 155, start intermediate. Above that, start senior. The length test beats the weight test. If a senior stick is above your nose in skates before you cut it, you are about to ruin the flex by cutting it down. Get the shorter class.</p>
+
+      <h2>The one-inch test</h2>
+      <p>Take a normal shot, the one you take in a game. Watch the shaft. About one inch of bend is the design. If it barely moves, go softer even if the chart liked the stiffer number. If it folds deep and the puck flutters or sails, go stiffer. Players who break sticks in the same spot over and over are often bending them past that inch, every shift.</p>
+      <p>Modern players, including a lot of pros, have moved softer than the old half-weight chart because a quicker release loads the stick less. That is already in the sniper and quick-release adjustments. Do not go softer than a stick you can control. A noodle is not a quicker release. It is a random one.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">Win Website 1 · Shoot the stick before you buy it.</footer>
+  <script src="js/engine.js"></script>
+  <script src="js/fit.js"></script>
+  <script src="js/nav.js"></script>
+</body>
+</html>
