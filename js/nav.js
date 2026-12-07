@@ -5,7 +5,6 @@ const nav = document.querySelector("#site-nav");
 if (header && toggle && nav) {
   const links = [...nav.querySelectorAll("a")];
   const label = toggle.querySelector(".visually-hidden");
-  const collapseQuery = window.matchMedia("(max-width: 980px)");
 
   const pageName = () => {
     const last = location.pathname.split("/").filter(Boolean).pop() || "index.html";
@@ -87,12 +86,6 @@ if (header && toggle && nav) {
     if (label) label.textContent = open ? "Close menu" : "Menu";
   };
 
-  const syncCollapsed = () => {
-    const collapsed = collapseQuery.matches;
-    header.classList.toggle("is-collapsed", collapsed);
-    if (!collapsed) setOpen(false);
-  };
-
   const syncStuck = () => {
     header.classList.toggle("is-stuck", window.scrollY > 4);
   };
@@ -121,15 +114,12 @@ if (header && toggle && nav) {
     }
   });
 
-  collapseQuery.addEventListener("change", syncCollapsed);
-  window.addEventListener("resize", syncCollapsed);
   window.addEventListener("scroll", () => {
     syncStuck();
     highlight();
   }, { passive: true });
   window.addEventListener("hashchange", highlight);
 
-  syncCollapsed();
   syncStuck();
   highlight();
 }
