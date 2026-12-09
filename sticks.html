@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sticks · Win Website 1</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="index.html">Win Website 1</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="nav-toggle-lines" aria-hidden="true"><span></span><span></span><span></span></span>
+      <span class="visually-hidden">Menu</span>
+    </button>
+    <nav id="site-nav" class="site-nav" aria-label="Primary">
+      <a href="index.html">Fit</a>
+      <a href="sticks.html" aria-current="page">Sticks</a>
+      <a href="brands.html">Brands</a>
+      <a href="kick.html">Kick point</a>
+      <a href="curves.html">Curves</a>
+      <a href="flex.html">Flex</a>
+    </nav>
+  </header>
+
+  <main class="page">
+    <p class="kicker">Sticks</p>
+    <h1>Filter the rack</h1>
+    <p class="lede">Every card is a current stick family. Turn on a brand, a kick point, a curve, or a price level. A stick stays only if it matches every group you turn on.</p>
+
+    <form id="stick-filters" class="filter-groups">
+      <fieldset>
+        <legend>Brand</legend>
+        <div class="filter-row">
+          <label class="chip"><input type="checkbox" name="brand" value="Bauer"> Bauer</label>
+          <label class="chip"><input type="checkbox" name="brand" value="CCM"> CCM</label>
+          <label class="chip"><input type="checkbox" name="brand" value="Warrior"> Warrior</label>
+          <label class="chip"><input type="checkbox" name="brand" value="True"> True</label>
+          <label class="chip"><input type="checkbox" name="brand" value="Sherwood"> Sherwood</label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Kick point</legend>
+        <div class="filter-row">
+          <label class="chip"><input type="checkbox" name="kick" value="low"> Low</label>
+          <label class="chip"><input type="checkbox" name="kick" value="hybrid"> Hybrid</label>
+          <label class="chip"><input type="checkbox" name="kick" value="mid"> Mid</label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Curve</legend>
+        <div class="filter-row">
+          <label class="chip"><input type="checkbox" name="curve" value="p92"> P92</label>
+          <label class="chip"><input type="checkbox" name="curve" value="p28"> P28</label>
+          <label class="chip"><input type="checkbox" name="curve" value="p88"> P88</label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Price</legend>
+        <div class="filter-row">
+          <label class="chip"><input type="checkbox" name="tier" value="flagship"> Flagship</label>
+          <label class="chip"><input type="checkbox" name="tier" value="performance"> Performance</label>
+          <label class="chip"><input type="checkbox" name="tier" value="value"> Value</label>
+        </div>
+      </fieldset>
+    </form>
+
+    <div class="filter-meta">
+      <p id="filter-count">19 sticks</p>
+      <div class="actions">
+        <button type="button" id="match-fit">Match my fit</button>
+        <button type="button" id="clear-filters" class="quiet">Clear filters</button>
+      </div>
+    </div>
+    <p id="fit-note" class="hint"></p>
+    <p id="filter-empty" class="empty-grid" hidden>Nothing on the rack matches that mix. Clear a filter, or pick a kick point that brand actually sells.</p>
+    <div id="stick-grid" class="stick-grid" aria-live="polite"></div>
+  </main>
+
+  <footer class="site-footer">Win Website 1 · Shoot the stick before you buy it.</footer>
+  <script src="js/engine.js"></script>
+  <script src="js/grid.js"></script>
+  <script src="js/nav.js"></script>
+</body>
+</html>
