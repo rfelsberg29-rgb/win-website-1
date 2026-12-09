@@ -3,146 +3,75 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Fit · Win Website 1</title>
+  <title>Market · Lantern Row</title>
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
   <header class="site-header">
-    <a class="logo" href="index.html">Win Website 1</a>
+    <a class="logo" href="index.html">Lantern Row</a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
       <span class="nav-toggle-lines" aria-hidden="true"><span></span><span></span><span></span></span>
       <span class="visually-hidden">Menu</span>
     </button>
     <nav id="site-nav" class="site-nav" aria-label="Primary">
-      <a href="index.html" aria-current="page">Fit</a>
-      <a href="sticks.html">Sticks</a>
-      <a href="brands.html">Brands</a>
-      <a href="kick.html">Kick point</a>
-      <a href="curves.html">Curves</a>
-      <a href="flex.html">Flex</a>
+      <a href="index.html" aria-current="page">Market</a>
+      <a href="tastes.html">Tastes</a>
+      <a href="night.html">A night here</a>
+      <a href="visit.html">Visit</a>
     </nav>
   </header>
 
   <main class="page">
-    <p class="kicker">Hockey stick chooser</p>
-    <h1>Find the stick that fits how you play</h1>
-    <p class="lede">Four choices matter: kick point, flex, curve, and lie. Brand comes after those. Answer the questions and you get a shop list, plus the reason each piece is there. Then read the other pages before you spend the money.</p>
+    <p class="kicker">Night market</p>
+    <h1>Pick a stall before you get in line</h1>
+    <p class="lede">Lantern Row is a weekend night market. Sixteen stalls, one alley, open Friday to Sunday. Filter by what you want to eat, what you want to spend, where you want to sit, and how much heat you can take.</p>
 
-    <div class="fit-layout">
-      <form id="stick-form" autocomplete="off">
-        <fieldset>
-          <legend>Position</legend>
-          <div class="choice-grid">
-            <label class="choice"><input type="radio" name="position" value="forward"><span><span class="choice-title">Forward</span><span class="choice-desc">Wing or center. The stick has to shoot in stride and handle in tight.</span></span></label>
-            <label class="choice"><input type="radio" name="position" value="defense"><span><span class="choice-title">Defense</span><span class="choice-desc">Point and defensive zone. Pass under pressure, survive battles, shoot from farther out.</span></span></label>
-          </div>
-        </fieldset>
-
-        <p class="hint" id="style-hint">Choose a position and the play styles show up.</p>
-        <fieldset id="styles-forward" hidden disabled>
-          <legend>How you play</legend>
-          <div class="choice-grid">
-            <label class="choice"><input type="radio" name="playStyle" value="sniper"><span><span class="choice-title">Sniper</span><span class="choice-desc">You look to shoot, in stride and from the slot.</span></span></label>
-            <label class="choice"><input type="radio" name="playStyle" value="playmaker"><span><span class="choice-title">Playmaker</span><span class="choice-desc">You pass first. The shot still has to go where you aim.</span></span></label>
-            <label class="choice"><input type="radio" name="playStyle" value="power"><span><span class="choice-title">Power forward</span><span class="choice-desc">You protect the puck, win battles, and lean through shots.</span></span></label>
-            <label class="choice"><input type="radio" name="playStyle" value="two-way"><span><span class="choice-title">Two-way</span><span class="choice-desc">You forecheck, defend, and finish. Not one kind of shift.</span></span></label>
-          </div>
-        </fieldset>
-        <fieldset id="styles-defense" hidden disabled>
-          <legend>How you play</legend>
-          <div class="choice-grid">
-            <label class="choice"><input type="radio" name="playStyle" value="offensive"><span><span class="choice-title">Offensive</span><span class="choice-desc">You walk the line, one-time, and join the rush.</span></span></label>
-            <label class="choice"><input type="radio" name="playStyle" value="two-way"><span><span class="choice-title">Two-way</span><span class="choice-desc">You break the puck out and pick your spots to shoot.</span></span></label>
-            <label class="choice"><input type="radio" name="playStyle" value="shutdown"><span><span class="choice-title">Shutdown</span><span class="choice-desc">Gap control, poke checks, clears, and the occasional point shot.</span></span></label>
-          </div>
-        </fieldset>
-
-        <fieldset>
-          <legend>Your shot</legend>
-          <div class="choice-grid">
-            <label class="choice"><input type="radio" name="shot" value="quick"><span><span class="choice-title">Quick release</span><span class="choice-desc">Wrist shots and snapshots. Catch and release. Almost no wind-up.</span></span></label>
-            <label class="choice"><input type="radio" name="shot" value="mixed"><span><span class="choice-title">Mixed</span><span class="choice-desc">A real mix of quick shots and shots you load.</span></span></label>
-            <label class="choice"><input type="radio" name="shot" value="loaded"><span><span class="choice-title">Loaded</span><span class="choice-desc">One-timers, slap shots, or long wrist shots you lean through.</span></span></label>
-          </div>
-        </fieldset>
-
-        <fieldset>
-          <legend>Experience</legend>
-          <div class="choice-grid">
-            <label class="choice"><input type="radio" name="experience" value="newer"><span><span class="choice-title">Newer</span><span class="choice-desc">Still building the shot, the pass, and keeping pucks down.</span></span></label>
-            <label class="choice"><input type="radio" name="experience" value="regular"><span><span class="choice-title">Regular</span><span class="choice-desc">You know your shot and you play often.</span></span></label>
-            <label class="choice"><input type="radio" name="experience" value="advanced"><span><span class="choice-title">Advanced</span><span class="choice-desc">You pick moves on purpose, including toe drags and corners.</span></span></label>
-          </div>
-        </fieldset>
-
-        <fieldset>
-          <legend>Weight and strength</legend>
-          <div class="weight-row">
-            <label class="stack">Weight
-              <input name="weight" type="number" inputmode="decimal" min="40" max="400" step="1">
-            </label>
-            <label class="stack">Unit
-              <select name="unit">
-                <option value="lb">lb</option>
-                <option value="kg">kg</option>
-              </select>
-            </label>
-          </div>
-          <div class="choice-grid" style="margin-top: 0.7rem">
-            <label class="choice"><input type="radio" name="strength" value="developing"><span><span class="choice-title">Developing</span><span class="choice-desc">A normal wrist shot barely bends the stick.</span></span></label>
-            <label class="choice"><input type="radio" name="strength" value="average"><span><span class="choice-title">Average</span><span class="choice-desc">You can load a stick, and it takes a real shot to do it.</span></span></label>
-            <label class="choice"><input type="radio" name="strength" value="strong"><span><span class="choice-title">Strong</span><span class="choice-desc">Your stick flexes easily. Shots sometimes wobble.</span></span></label>
-            <label class="choice"><input type="radio" name="strength" value="elite"><span><span class="choice-title">Very strong</span><span class="choice-desc">You fold sticks past a small load, or you break them often.</span></span></label>
-          </div>
-        </fieldset>
-
-        <fieldset>
-          <legend>Length</legend>
-          <label class="stack">Inches you will cut off a senior stick
-            <input name="cut" type="number" min="0" max="8" step="0.5" value="0">
-          </label>
-          <p class="hint">Use 0 if you do not know yet. A senior stick is about 60 inches. In skates, the top should sit between your chin and your bottom lip. In shoes, about nose height. Cutting makes the stick stiffer.</p>
-        </fieldset>
-
-        <fieldset>
-          <legend>Hands and stance</legend>
-          <div class="choice-grid">
-            <label class="choice"><input type="radio" name="hand" value="left"><span><span class="choice-title">Left hand low</span><span class="choice-desc">Bottom hand is your left hand. That is a left shot.</span></span></label>
-            <label class="choice"><input type="radio" name="hand" value="right"><span><span class="choice-title">Right hand low</span><span class="choice-desc">Bottom hand is your right hand. That is a right shot.</span></span></label>
-          </div>
-          <p class="hint">The bottom hand is closer to the blade. The hand you write with often goes on top, not the bottom. If you have never held a stick, try both in the shop.</p>
-          <div class="choice-grid" style="margin-top: 0.7rem">
-            <label class="choice"><input type="radio" name="posture" value="upright"><span><span class="choice-title">Upright</span><span class="choice-desc">Hands in close. You handle the puck near your feet.</span></span></label>
-            <label class="choice"><input type="radio" name="posture" value="athletic"><span><span class="choice-title">Normal stance</span><span class="choice-desc">Knees bent. Not reaching, and not standing straight up.</span></span></label>
-            <label class="choice"><input type="radio" name="posture" value="low"><span><span class="choice-title">Low and reaching</span><span class="choice-desc">You skate bent over. The puck sits away from your skates.</span></span></label>
-            <label class="choice"><input type="radio" name="posture" value="unsure"><span><span class="choice-title">Not sure</span><span class="choice-desc">Start at the usual lie and do the tape test.</span></span></label>
-          </div>
-        </fieldset>
-
-        <div class="actions">
-          <button class="quiet" type="reset">Clear answers</button>
+    <form id="market-filters" class="filter-groups">
+      <fieldset>
+        <legend>Kind</legend>
+        <div class="filter-row">
+          <label class="chip"><input type="checkbox" name="kind" value="noodles"> Noodles</label>
+          <label class="chip"><input type="checkbox" name="kind" value="grill"> Grill</label>
+          <label class="chip"><input type="checkbox" name="kind" value="sweet"> Sweet</label>
+          <label class="chip"><input type="checkbox" name="kind" value="drink"> Drink</label>
+          <label class="chip"><input type="checkbox" name="kind" value="snack"> Snack</label>
         </div>
-      </form>
+      </fieldset>
+      <fieldset>
+        <legend>Price</legend>
+        <div class="filter-row">
+          <label class="chip"><input type="checkbox" name="price" value="budget"> $</label>
+          <label class="chip"><input type="checkbox" name="price" value="mid"> $$</label>
+          <label class="chip"><input type="checkbox" name="price" value="splurge"> $$$</label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Where you eat</legend>
+        <div class="filter-row">
+          <label class="chip"><input type="checkbox" name="seat" value="counter"> Counter</label>
+          <label class="chip"><input type="checkbox" name="seat" value="table"> Table</label>
+          <label class="chip"><input type="checkbox" name="seat" value="takeaway"> Takeaway</label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Heat</legend>
+        <div class="filter-row">
+          <label class="chip"><input type="checkbox" name="heat" value="mild"> Mild</label>
+          <label class="chip"><input type="checkbox" name="heat" value="hot"> Hot</label>
+        </div>
+      </fieldset>
+    </form>
 
-      <aside class="results-col" id="results"></aside>
+    <div class="filter-meta">
+      <p id="filter-count">16 stalls</p>
+      <button type="button" id="clear-filters" class="quiet">Clear filters</button>
     </div>
-
-    <section class="prose">
-      <h2>How to use the answer</h2>
-      <ol>
-        <li>Buy the kick point and the curve family first. The logo is the last decision.</li>
-        <li>Get two flexes, about 5 apart. Take wrist shots, not only slap shots.</li>
-        <li>The shaft should bend about one inch. Less than that and it is too stiff. Way past that and it is too soft.</li>
-        <li>Pass on your backhand. If that falls apart, the curve is too open.</li>
-        <li>Tape the bottom of the blade and check the lie before you cut the stick short.</li>
-      </ol>
-      <p>Kick point, curve, and flex each have their own page. The brand page is the map from those answers to Bauer, CCM, Warrior, True, and Sherwood. The <a href="sticks.html">Sticks page</a> is the filter grid for the rack.</p>
-    </section>
+    <p id="filter-empty" class="empty-grid" hidden>No stall matches that mix. Clear one filter. A hot $$$ takeaway, for example, is not on the row tonight.</p>
+    <div id="stall-grid" class="stall-grid" aria-live="polite"></div>
   </main>
 
-  <footer class="site-footer">Win Website 1 · Shoot the stick before you buy it.</footer>
-  <script src="js/engine.js"></script>
-  <script src="js/fit.js"></script>
+  <footer class="site-footer">Lantern Row · Friday to Sunday, 5 to 11.</footer>
+  <script src="js/market.js"></script>
   <script src="js/nav.js"></script>
 </body>
 </html>
