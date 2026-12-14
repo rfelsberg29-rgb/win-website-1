@@ -3,90 +3,83 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lantern Row</title>
+  <title>Win Website 1</title>
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
   <header class="site-header">
-    <a class="logo" href="index.html">Lantern Row</a>
+    <a class="logo" href="#row">Win Website 1</a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
       <span class="nav-toggle-lines" aria-hidden="true"><span></span><span></span><span></span></span>
       <span class="visually-hidden">Menu</span>
     </button>
     <nav id="site-nav" class="site-nav" aria-label="Primary">
-      <a href="#market" data-panel="market" aria-current="page">Market</a>
-      <a href="#tastes" data-panel="tastes">Tastes</a>
-      <a href="#night" data-panel="night">A night here</a>
-      <a href="#visit" data-panel="visit">Visit</a>
+      <a href="#row">Lantern Row</a>
+      <a href="#sticks">Stick picker</a>
+      <a href="#recover">R3coveryIQ</a>
     </nav>
   </header>
 
-  <main class="screen">
-    <section class="panel" data-screen="market">
-      <form id="market-filters" class="filter-bar">
-        <fieldset>
-          <legend>Kind</legend>
-          <label class="chip"><input type="checkbox" name="kind" value="noodles"> Noodles</label>
-          <label class="chip"><input type="checkbox" name="kind" value="grill"> Grill</label>
-          <label class="chip"><input type="checkbox" name="kind" value="sweet"> Sweet</label>
-          <label class="chip"><input type="checkbox" name="kind" value="drink"> Drink</label>
-          <label class="chip"><input type="checkbox" name="kind" value="snack"> Snack</label>
-        </fieldset>
-        <fieldset>
-          <legend>Price</legend>
-          <label class="chip"><input type="checkbox" name="price" value="budget"> $</label>
-          <label class="chip"><input type="checkbox" name="price" value="mid"> $$</label>
-          <label class="chip"><input type="checkbox" name="price" value="splurge"> $$$</label>
-        </fieldset>
-        <fieldset>
-          <legend>Seat</legend>
-          <label class="chip"><input type="checkbox" name="seat" value="counter"> Counter</label>
-          <label class="chip"><input type="checkbox" name="seat" value="table"> Table</label>
-          <label class="chip"><input type="checkbox" name="seat" value="takeaway"> Walk</label>
-        </fieldset>
-        <fieldset>
-          <legend>Heat</legend>
-          <label class="chip"><input type="checkbox" name="heat" value="mild"> Mild</label>
-          <label class="chip"><input type="checkbox" name="heat" value="hot"> Hot</label>
-        </fieldset>
-      </form>
-
-      <div class="filter-meta">
-        <p id="filter-count">8 stalls</p>
-        <button type="button" id="clear-filters" class="quiet">Clear</button>
-        <p id="filter-empty" class="empty-grid" hidden>None.</p>
+  <main>
+    <section class="slide" id="row">
+      <div class="copy">
+        <p class="kicker">01 · Night market</p>
+        <h1>Lantern Row</h1>
+        <p class="explain">A weekend food alley. The grid filters stalls by kind of food, price, seat, and heat. Turn on Noodles and the grill stalls drop out.</p>
       </div>
-      <div id="stall-grid" class="stall-grid" aria-live="polite"></div>
+      <figure class="pic" aria-label="Four stalls. Noodles is on, so the grill card is dim.">
+        <div class="chips">
+          <span class="on">Noodles</span>
+          <span>Grill</span>
+          <span>$</span>
+          <span>Hot</span>
+        </div>
+        <div class="cards">
+          <div><b>Red Bowl</b><small>Noodles · $9</small></div>
+          <div><b>Night Broth</b><small>Noodles · $14</small></div>
+          <div class="off"><b>Coal Skewer</b><small>Grill · $8</small></div>
+          <div><b>Chili Oil</b><small>Noodles · $13</small></div>
+        </div>
+      </figure>
     </section>
 
-    <section class="panel" data-screen="tastes" hidden>
-      <div class="board five">
-        <p>Noodles</p>
-        <p>Grill</p>
-        <p>Sweet</p>
-        <p>Drink</p>
-        <p>Snack</p>
+    <section class="slide" id="sticks">
+      <div class="copy">
+        <p class="kicker">02 · Hockey</p>
+        <h1>Stick picker</h1>
+        <p class="explain">Position, shot, and weight go in. A kick point, a flex, and a curve come out. A quick forward shot lands on a low kick. Flex starts near half your body weight.</p>
       </div>
+      <figure class="pic stick-pic" aria-label="A shaft with the bend marked low, labeled 75 flex and P92.">
+        <div class="shaft" aria-hidden="true">
+          <span class="zone"></span>
+          <span class="blade"></span>
+        </div>
+        <div class="readout">
+          <p><span>Kick</span><strong>Low</strong></p>
+          <p><span>Flex</span><strong>75</strong></p>
+          <p><span>Curve</span><strong>P92</strong></p>
+        </div>
+      </figure>
     </section>
 
-    <section class="panel" data-screen="night" hidden>
-      <div class="board">
-        <p>Pay at the stall</p>
-        <p>Sit if there's a seat</p>
-        <p>Last order 10:40</p>
+    <section class="slide" id="recover">
+      <div class="copy">
+        <p class="kicker">03 · Training log</p>
+        <h1>R3coveryIQ</h1>
+        <p class="explain">You save sleep, soreness, and what you trained. The recovery number shows up only after that check-in is saved. A day you skip stays blank. It is not a zero.</p>
       </div>
-    </section>
-
-    <section class="panel" data-screen="visit" hidden>
-      <div class="board">
-        <p>Fri Sat Sun</p>
-        <p>5 to 11</p>
-        <p>14 Lantern Row</p>
-      </div>
+      <figure class="pic log-pic" aria-label="Today has no check-in, so sleep, soreness, and the score are blank.">
+        <p class="log-top"><span>Today</span><span>No entry</span></p>
+        <p class="log-title">Not logged</p>
+        <div class="log-row">
+          <p><span>Sleep</span><strong>Blank</strong></p>
+          <p><span>Sore</span><strong>Blank</strong></p>
+          <p><span>Score</span><strong>Blank</strong></p>
+        </div>
+      </figure>
     </section>
   </main>
 
-  <script src="js/market.js"></script>
   <script src="js/nav.js"></script>
 </body>
 </html>
