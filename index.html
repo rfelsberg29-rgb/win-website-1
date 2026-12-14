@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Market · Lantern Row</title>
+  <title>Lantern Row</title>
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
@@ -14,63 +14,78 @@
       <span class="visually-hidden">Menu</span>
     </button>
     <nav id="site-nav" class="site-nav" aria-label="Primary">
-      <a href="index.html" aria-current="page">Market</a>
-      <a href="tastes.html">Tastes</a>
-      <a href="night.html">A night here</a>
-      <a href="visit.html">Visit</a>
+      <a href="#market" data-panel="market" aria-current="page">Market</a>
+      <a href="#tastes" data-panel="tastes">Tastes</a>
+      <a href="#night" data-panel="night">A night here</a>
+      <a href="#visit" data-panel="visit">Visit</a>
     </nav>
   </header>
 
-  <main class="page">
-    <p class="kicker">Night market</p>
-    <h1>Pick a stall before you get in line</h1>
-    <p class="lede">Lantern Row is a weekend night market. Sixteen stalls, one alley, open Friday to Sunday. Filter by what you want to eat, what you want to spend, where you want to sit, and how much heat you can take.</p>
-
-    <form id="market-filters" class="filter-groups">
-      <fieldset>
-        <legend>Kind</legend>
-        <div class="filter-row">
+  <main class="screen">
+    <section class="panel" data-screen="market">
+      <form id="market-filters" class="filter-bar">
+        <fieldset>
+          <legend>Kind</legend>
           <label class="chip"><input type="checkbox" name="kind" value="noodles"> Noodles</label>
           <label class="chip"><input type="checkbox" name="kind" value="grill"> Grill</label>
           <label class="chip"><input type="checkbox" name="kind" value="sweet"> Sweet</label>
           <label class="chip"><input type="checkbox" name="kind" value="drink"> Drink</label>
           <label class="chip"><input type="checkbox" name="kind" value="snack"> Snack</label>
-        </div>
-      </fieldset>
-      <fieldset>
-        <legend>Price</legend>
-        <div class="filter-row">
+        </fieldset>
+        <fieldset>
+          <legend>Price</legend>
           <label class="chip"><input type="checkbox" name="price" value="budget"> $</label>
           <label class="chip"><input type="checkbox" name="price" value="mid"> $$</label>
           <label class="chip"><input type="checkbox" name="price" value="splurge"> $$$</label>
-        </div>
-      </fieldset>
-      <fieldset>
-        <legend>Where you eat</legend>
-        <div class="filter-row">
+        </fieldset>
+        <fieldset>
+          <legend>Seat</legend>
           <label class="chip"><input type="checkbox" name="seat" value="counter"> Counter</label>
           <label class="chip"><input type="checkbox" name="seat" value="table"> Table</label>
-          <label class="chip"><input type="checkbox" name="seat" value="takeaway"> Takeaway</label>
-        </div>
-      </fieldset>
-      <fieldset>
-        <legend>Heat</legend>
-        <div class="filter-row">
+          <label class="chip"><input type="checkbox" name="seat" value="takeaway"> Walk</label>
+        </fieldset>
+        <fieldset>
+          <legend>Heat</legend>
           <label class="chip"><input type="checkbox" name="heat" value="mild"> Mild</label>
           <label class="chip"><input type="checkbox" name="heat" value="hot"> Hot</label>
-        </div>
-      </fieldset>
-    </form>
+        </fieldset>
+      </form>
 
-    <div class="filter-meta">
-      <p id="filter-count">16 stalls</p>
-      <button type="button" id="clear-filters" class="quiet">Clear filters</button>
-    </div>
-    <p id="filter-empty" class="empty-grid" hidden>No stall matches that mix. Clear one filter. A hot $$$ takeaway, for example, is not on the row tonight.</p>
-    <div id="stall-grid" class="stall-grid" aria-live="polite"></div>
+      <div class="filter-meta">
+        <p id="filter-count">8 stalls</p>
+        <button type="button" id="clear-filters" class="quiet">Clear</button>
+        <p id="filter-empty" class="empty-grid" hidden>None.</p>
+      </div>
+      <div id="stall-grid" class="stall-grid" aria-live="polite"></div>
+    </section>
+
+    <section class="panel" data-screen="tastes" hidden>
+      <div class="board five">
+        <p>Noodles</p>
+        <p>Grill</p>
+        <p>Sweet</p>
+        <p>Drink</p>
+        <p>Snack</p>
+      </div>
+    </section>
+
+    <section class="panel" data-screen="night" hidden>
+      <div class="board">
+        <p>Pay at the stall</p>
+        <p>Sit if there's a seat</p>
+        <p>Last order 10:40</p>
+      </div>
+    </section>
+
+    <section class="panel" data-screen="visit" hidden>
+      <div class="board">
+        <p>Fri Sat Sun</p>
+        <p>5 to 11</p>
+        <p>14 Lantern Row</p>
+      </div>
+    </section>
   </main>
 
-  <footer class="site-footer">Lantern Row · Friday to Sunday, 5 to 11.</footer>
   <script src="js/market.js"></script>
   <script src="js/nav.js"></script>
 </body>

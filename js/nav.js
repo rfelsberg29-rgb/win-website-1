@@ -94,12 +94,37 @@ if (header && toggle && nav) {
     setOpen(!nav.classList.contains("is-open"));
   });
 
-  links.forEach((link) => {
-    link.addEventListener("click", () => {
-      setOpen(false);
-      window.setTimeout(highlight, 0);
+  const panelLinks = links.filter((link) => link.dataset.panel);
+
+  const showPanel = (id) => {
+    document.querySelectorAll("[data-screen]").forEach((panel) => {
+      panel.hidden = panel.dataset.screen !== id;
     });
-  });
+    panelLinks.forEach((link) => {
+      const on = link.dataset.panel === id;
+      link.classList.toggle("is-current", on);
+      if (on) link.setAttribute("aria-current", "page");
+      else link.removeAttribute("aria-current");
+    });
+  };
+
+  if (panelLinks.length) {
+    panelLinks.forEach((link) => {
+      link.addEventListener("click", (event) => {
+        event.preventDefault();
+        showPanel(link.dataset.panel);
+        setOpen(false);
+      });
+    });
+    showPanel("market");
+  } else {
+    links.forEach((link) => {
+      link.addEventListener("click", () => {
+        setOpen(false);
+        window.setTimeout(highlight, 0);
+      });
+    });
+  }
 
   document.addEventListener("click", (event) => {
     if (!nav.classList.contains("is-open")) return;
@@ -114,12 +139,14 @@ if (header && toggle && nav) {
     }
   });
 
-  window.addEventListener("scroll", () => {
-    syncStuck();
+  if (!panelLinks.length) {
+    window.addEventListener("scroll", () => {
+      syncStuck();
+      highlight();
+    }, { passive: true });
+    window.addEventListener("hashchange", highlight);
     highlight();
-  }, { passive: true });
-  window.addEventListener("hashchange", highlight);
+  }
 
   syncStuck();
-  highlight();
 }
